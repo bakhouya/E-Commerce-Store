@@ -1,4 +1,6 @@
+
 const router = require('express').Router();
+
 const { protect, requirePermission } = require('../auth/auth.middleware');
 const { cacheMiddleware, invalidateCache } = require('../../middlewares/cache.middleware');
 const validate = require('../../middlewares/validate.middleware');
@@ -6,14 +8,8 @@ const { createUserSchema, updateUserSchema, listUsersQuerySchema } = require('./
 const userController = require('./user.controller');
 
 // ================================================================================
-//  IMPORTANT: Static routes MUST come before dynamic /:id
-// --------------------------------------------------------------------------------
-// Why?
-//   - Express matches routes in order. If /:id comes first, /deleted and /minimal
-//     are treated as :id values.
+// Read routes
 // ================================================================================
-
-// Static routes first
 router.get(
   '/',
   protect,
@@ -37,10 +33,10 @@ router.get(
   protect,
   requirePermission('user:read'),
   validate(listUsersQuerySchema, 'query'),
+  cacheMiddleware((req) => `users:deleted:${JSON.stringify(req.query)}`),
   userController.getDeletedUsers
 );
 
-// Dynamic routes after static ones
 router.get(
   '/:id',
   protect,
@@ -52,12 +48,14 @@ router.get(
 // ================================================================================
 // Write routes
 // ================================================================================
+const invalidateUserLists = invalidateCache(['users:list', 'users:minimal', 'users:deleted']);
+
 router.post(
   '/',
   protect,
   requirePermission('user:create'),
   validate(createUserSchema),
-  invalidateCache('users:list'),
+  invalidateUserLists,
   userController.createUser
 );
 
@@ -66,7 +64,7 @@ router.put(
   protect,
   requirePermission('user:update'),
   validate(updateUserSchema),
-  invalidateCache(['users:list', (req) => `user:${req.params.id}`]),
+  invalidateCache(['users:list', 'users:minimal', 'users:deleted', (req) => `user:${req.params.id}`]),
   userController.updateUser
 );
 
@@ -74,7 +72,7 @@ router.delete(
   '/:id',
   protect,
   requirePermission('user:delete'),
-  invalidateCache(['users:list', (req) => `user:${req.params.id}`]),
+  invalidateCache(['users:list', 'users:minimal', 'users:deleted', (req) => `user:${req.params.id}`]),
   userController.deleteUser
 );
 
@@ -82,7 +80,7 @@ router.put(
   '/:id/restore',
   protect,
   requirePermission('user:update'),
-  invalidateCache(['users:list', (req) => `user:${req.params.id}`]),
+  invalidateCache(['users:list', 'users:minimal', 'users:deleted', (req) => `user:${req.params.id}`]),
   userController.restoreUser
 );
 
@@ -90,7 +88,7 @@ router.delete(
   '/:id/hard',
   protect,
   requirePermission('user:delete'),
-  invalidateCache(['users:list', (req) => `user:${req.params.id}`]),
+  invalidateCache(['users:list', 'users:minimal', 'users:deleted', (req) => `user:${req.params.id}`]),
   userController.hardDeleteUser
 );
 

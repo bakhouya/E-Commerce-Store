@@ -21,22 +21,25 @@ const cache = require('../config/cache');
 //   - We never cache errors or redirects.
 // ================================================================================
 const cacheMiddleware = (key) => (req, res, next) => {
-  const cacheKey = typeof key === 'function' ? key(req) : key;
-  const cached = cache.get(cacheKey);
+    const cacheKey = typeof key === 'function' ? key(req) : key;
 
-  if (cached) {
-    return res.json(cached);
-  }
-
-  const originalJson = res.json.bind(res);
-  res.json = (body) => {
-    if (res.statusCode >= 200 && res.statusCode < 300) {
-      cache.set(cacheKey, body);
+    // Return cached response if it exists
+    if (cache.has(cacheKey)) {
+      return res.json(cache.get(cacheKey));
     }
-    return originalJson(body);
-  };
 
-  next();
+    const originalJson = res.json.bind(res);
+
+    res.json = (body) => {
+      // Cache only successful responses
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        cache.set(cacheKey, body);
+      }
+
+      return originalJson(body);
+    };
+
+    next();
 };
 
 // ================================================================================
@@ -50,13 +53,24 @@ const cacheMiddleware = (key) => (req, res, next) => {
 // ================================================================================
 const invalidateCache = (keys) => (req, res, next) => {
   const list = Array.isArray(keys) ? keys : [keys];
-  list.forEach((k) => {
-    const key = typeof k === 'function' ? k(req) : k;
+
+  const prefixes = list.map((key) => typeof key === 'function' ? key(req) : key);
+
+  res.once('finish', () => {
+    // Do not invalidate if the operation failed
+    if (res.statusCode < 200 || res.statusCode >= 300) return;
+
     const allKeys = cache.keys();
-    allKeys.forEach((ck) => {
-      if (ck.startsWith(key)) cache.del(ck);
+
+    prefixes.forEach((prefix) => {
+      allKeys.forEach((cacheKey) => {
+        if (cacheKey === prefix || cacheKey.startsWith(`${prefix}:`)) {
+          cache.del(cacheKey);
+        }
+      });
     });
   });
+
   next();
 };
 // ================================================================================
