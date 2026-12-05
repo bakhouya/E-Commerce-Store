@@ -1,0 +1,18 @@
+
+
+const { seedCities } = require('./cities.seed');
+const { seedOrderStatuses } = require('./order-statuses.seed');
+
+/* ================================================================================ */
+/* runSeeds: run all seeds on startup  */
+/* -------------------------------------------------------------------------------- */
+/* Centralizes seeding so new seeds can be added in one place. */
+/* Each seed is idempotent (safe to run multiple times). */
+/* ================================================================================ */
+const runSeeds = async () => {
+  await seedCities();
+  await seedOrderStatuses();
+};
+/* ================================================================================ */
+
+module.exports = { runSeeds };

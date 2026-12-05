@@ -42,6 +42,12 @@ const testRoutes    = require('./routes/test.routes');
 const authRoutes    = require('./modules/auth/auth.routes');
 const auditRoutes   = require('./modules/audit/audit.routes');
 const userRoutes    = require('./modules/users/user.routes');
+const cityRoutes    = require('./modules/cities/city.routes');
+const serviceRoutes = require('./modules/services/service.routes');
+const categoryRoutes = require('./modules/categories/category.routes');
+const sliderRoutes = require('./modules/sliders/slider.routes');
+const supplierRoutes = require('./modules/suppliers/supplier.routes');
+const orderStatusRoutes = require('./modules/order-statuses/order-status.routes');
 
 
 
@@ -78,6 +84,18 @@ app.get('/health', (req, res) => res.json({ status: 'ok', uptime: process.uptime
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/audit-logs', auditRoutes);
 app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/cities', cityRoutes);
+app.use('/api/v1/services', serviceRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/sliders', sliderRoutes);
+app.use('/api/v1/suppliers', supplierRoutes);
+app.use('/api/v1/order-statuses', orderStatusRoutes);
+// ========================================================================================
+
+// ========================================================================================
+// ========================================================================================
+const path = require('path');
+app.use('/uploads', require('express').static(path.join(__dirname, '..', 'uploads')));
 // ========================================================================================
 
 

@@ -32,7 +32,7 @@ const {usernameField, phoneField, emailField, passwordField, fullNameField} = re
 const userSchema = new mongoose.Schema(
   {
     username                : usernameField(),
-    email                   : emailField(),
+    email                   : emailField({ required: true, unique: true }),
     password                : passwordField(),
     full_name               : fullNameField(),
     phone                   : phoneField(),
@@ -82,7 +82,7 @@ userSchema.index({ is_active: 1 });
 userSchema.pre('save', async function () {
 
   if (!this.isModified('password')) return;
-  this.password = await bcrypt.hash(this.password, env.BCRYPT_SALT);
+  this.password = await bcrypt.hash(this.password, Number(env.BCRYPT_SALT));
   this.password_changed_at = new Date();
 
 });
@@ -95,9 +95,9 @@ userSchema.pre('save', async function () {
 //   - Encapsulates the bcrypt comparison so the service layer stays clean.
 // ================================================================================
 userSchema.methods.comparePassword = async function (candidate) {
+  if (!this.password) return false;
   return bcrypt.compare(candidate, this.password);
 };
-
 
 // ================================================================================
 // toJSON: hide sensitive fields when serializing the document

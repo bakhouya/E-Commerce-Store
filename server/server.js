@@ -3,16 +3,17 @@
 
 // ===============================================================================================
 // ===============================================================================================
-const processHandlers = require('./src/bootstrap/process');
+const processHandlers = require('./src/bootstrap/process') ;
 processHandlers.initEmergencyHandler();
 // ===============================================================================================
 
 // ===============================================================================================
 // ===============================================================================================
-const app = require('./src/app');
-const connectDB = require('./src/config/db');
-const env = require('./src/config/env');
-const logger = require('./src/config/logger');
+const app           = require('./src/app');
+const connectDB     = require('./src/config/db');
+const env           = require('./src/config/env');
+const logger        = require('./src/config/logger');
+const { runSeeds }  = require('./src/seeds');
 const createGracefulShutdown = require('./src/bootstrap/shutdown');
 // ===============================================================================================
 
@@ -23,7 +24,8 @@ const createGracefulShutdown = require('./src/bootstrap/shutdown');
 const start = async () => {
 
     try {
-        await connectDB();
+        await connectDB();          
+        await runSeeds();
 
         const server = app.listen(env.PORT, () => {
             logger.info('Server started');
