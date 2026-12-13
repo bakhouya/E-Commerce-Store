@@ -3,6 +3,9 @@
 // ========================================================================================
 /* Imports Dependencies */
 // ========================================================================================
+require('./models/accounts/permission.model');
+require('./models/accounts/role.model');
+require('./models/accounts/user.model');
 const express       = require('express');
 const cors          = require('cors');
 const helmet        = require('helmet');
@@ -15,7 +18,7 @@ const cookieParser  = require('cookie-parser');
 const pinoHttp      = require('pino-http');
 const { jerant }    = require('jerant');
 
-const env           = require('./config/env');
+// const env           = require('./config/env');
 const logger        = require('./config/logger');
 
 const { notFound, errorHandler }    = require('./middlewares/error.middleware');
@@ -38,18 +41,21 @@ jerant(app, {
 // ========================================================================================
 
 
-const testRoutes    = require('./routes/test.routes');
-const authRoutes    = require('./modules/auth/auth.routes');
-const auditRoutes   = require('./modules/audit/audit.routes');
-const userRoutes    = require('./modules/users/user.routes');
-const cityRoutes    = require('./modules/cities/city.routes');
-const serviceRoutes = require('./modules/services/service.routes');
-const categoryRoutes = require('./modules/categories/category.routes');
-const sliderRoutes = require('./modules/sliders/slider.routes');
-const supplierRoutes = require('./modules/suppliers/supplier.routes');
+const authRoutes        = require('./modules/auth/auth.routes');
+const auditRoutes       = require('./modules/audit/audit.routes');
+const userRoutes        = require('./modules/users/user.routes');
+const cityRoutes        = require('./modules/cities/city.routes');
+const serviceRoutes     = require('./modules/services/service.routes');
+const categoryRoutes    = require('./modules/categories/category.routes');
+const sliderRoutes      = require('./modules/sliders/slider.routes');
+const supplierRoutes    = require('./modules/suppliers/supplier.routes');
 const orderStatusRoutes = require('./modules/order-statuses/order-status.routes');
-
-
+const settingsRoutes    = require('./modules/settings/settings.routes');
+const productRoutes     = require('./modules/products/product.routes');
+const offerRoutes       = require('./modules/offers/offer.routes');
+const cartRoutes        = require('./modules/carts/cart.routes');
+const orderRoutes       = require('./modules/orders/order.routes');
+const notificationRoutes = require('./modules/notifications/notification.routes');
 
 // ========================================================================================
 /* Security & Parsing */
@@ -57,7 +63,7 @@ const orderStatusRoutes = require('./modules/order-statuses/order-status.routes'
 app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors({ origin: true, credentials: true })); 
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '10kb', strict: false }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 app.use(cookieParser());
 app.use(mongoSanitize());
@@ -90,6 +96,12 @@ app.use('/api/v1/categories', categoryRoutes);
 app.use('/api/v1/sliders', sliderRoutes);
 app.use('/api/v1/suppliers', supplierRoutes);
 app.use('/api/v1/order-statuses', orderStatusRoutes);
+app.use('/api/v1/settings', settingsRoutes);
+app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/offers', offerRoutes);
+app.use('/api/v1/cart', cartRoutes);
+app.use('/api/v1/orders', orderRoutes);
+app.use('/api/v1/notifications', notificationRoutes);
 // ========================================================================================
 
 // ========================================================================================

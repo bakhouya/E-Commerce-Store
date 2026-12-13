@@ -15,6 +15,7 @@ const {
   ALLOWED_UPDATE_FIELDS,
   SUPPLIER_AUDIT_ACTIONS,
   SUPPLIER_MESSAGES,
+  SUPPLIER_OPTION_FIELDS,
 } = require('./supplier.constants');
 /* ================================================================================ */
 
@@ -146,6 +147,17 @@ const deleteSupplier = async (supplierId, req = null, actor = null) => {
 };
 /* ================================================================================ */
 
+/* ================================================================================ */
+/* getSupplierOptions: lightweight list for select dropdowns (admin)
+/*  The product form needs a simple list: { _id, name }.
+/*  Only active suppliers are returned.
+/* ================================================================================ */
+const getSupplierOptions = async () => {
+  return Supplier.find({ is_active: true }).select(SUPPLIER_OPTION_FIELDS).sort({ name: 1 }).lean();
+};
+/* ================================================================================ */
+
+
 module.exports = {
   getAllSuppliers,
   getSupplierById,
@@ -153,4 +165,5 @@ module.exports = {
   createSupplier,
   updateSupplier,
   deleteSupplier,
+  getSupplierOptions
 };

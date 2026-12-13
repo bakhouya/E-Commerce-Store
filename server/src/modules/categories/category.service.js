@@ -8,6 +8,7 @@ const {
   ALLOWED_UPDATE_FIELDS,
   CATEGORY_AUDIT_ACTIONS,
   CATEGORY_MESSAGES,
+  CATEGORY_OPTION_FIELDS,
 } = require('./category.constants');
 const { getPagination, buildPaginationMeta } = require('../../utils/pagination');
 const { findCategoryOrThrow, slugify } = require('./category.helpers');
@@ -174,7 +175,19 @@ const deleteCategory = async (categoryId, req = null, actor = null) => {
 
 };
 // ================================================================================
-  
+
+
+// ================================================================================
+// getCategoryOptions: lightweight list for select dropdowns (admin)
+// --------------------------------------------------------------------------------
+// Why?
+//   - The product form needs a simple list: { _id, title }.
+//   - Only active categories are returned.
+// ================================================================================
+const getCategoryOptions = async () => {
+  return Category.find({ is_active: true }).select(CATEGORY_OPTION_FIELDS).sort({ title: 1 }).lean();
+};
+// ================================================================================
 
 module.exports = {
   getAllCategories,
@@ -183,4 +196,5 @@ module.exports = {
   createCategory,
   updateCategory,
   deleteCategory,
+  getCategoryOptions,
 };

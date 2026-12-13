@@ -54,11 +54,14 @@ const productVariantSchema = new mongoose.Schema(
 
 // Variantes d'un produit (+ filtre actif)
 productVariantSchema.index({ product: 1, is_active: 1 });
+productVariantSchema.index({ product: 1, price: 1 });
+productVariantSchema.index({ product: 1, 'values.name': 1, 'values.value': 1 });
 
 // Un seul variant par défaut par produit
 productVariantSchema.index(
   { product: 1 },
   { unique: true, partialFilterExpression: { is_default: true } }
 );
+
 
 module.exports = mongoose.model('ProductVariant', productVariantSchema);

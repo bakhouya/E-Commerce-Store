@@ -3,8 +3,8 @@ const asyncHandler  = require('../../utils/asyncHandler');
 const ApiError      = require('../../utils/ApiError');
 const env           = require('../../config/env');
 const User          = require('../../models/accounts/user.model');
-const Role          = require('../../models/accounts/role.model');
-const Permission    = require('../../models/accounts/permission.model');
+// const Role          = require('../../models/accounts/role.model');
+// const Permission    = require('../../models/accounts/permission.model');
 
 
 // ================================================================================
@@ -50,6 +50,23 @@ const protect = asyncHandler(async (req, res, next) => {
 
     req.user = user;
     next();
+});
+const optionalAuth = asyncHandler(async (req, res, next) => {
+
+    let token;
+    if (req.headers.authorization?.startsWith('Bearer ')) {
+      token = req.headers.authorization.split(' ')[1];
+    }
+
+    if (!token) return next();  
+
+    try {
+      const decoded = jwt.verify(token, env.JWT_SECRET);
+      const user = await User.findOne({ _id: decoded.sub, deleted_at: null, is_active: true}).lean();
+      if (user) req.user = user;
+    } catch {/* ignore */ }
+    next();
+
 });
 // ================================================================================
 
@@ -137,4 +154,4 @@ const requirePermission = (permissionLabel) => (req, res, next) => {
 };
 // ================================================================================
 
-module.exports = { protect, restrictTo, requirePermission };
+module.exports = { protect, restrictTo, requirePermission, optionalAuth };

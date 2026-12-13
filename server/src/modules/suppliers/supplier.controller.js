@@ -56,6 +56,15 @@ const deleteSupplier = asyncHandler(async (req, res) => {
 });
 /* ================================================================================ */
 
+/* ================================================================================ */
+/* ================================================================================ */
+const getSupplierOptions = asyncHandler(async (req, res) => {
+  const suppliers = await supplierService.getSupplierOptions();
+  return ApiResponse.success(res, { suppliers });
+});
+/* ================================================================================ */
+
+
 module.exports = {
   getAllSuppliers,
   getSupplierById,
@@ -63,4 +72,5 @@ module.exports = {
   createSupplier,
   updateSupplier,
   deleteSupplier,
+  getSupplierOptions,
 };

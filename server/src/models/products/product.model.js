@@ -10,7 +10,7 @@ const productSchema = new mongoose.Schema(
     supplier: { type: mongoose.Schema.Types.ObjectId, ref: 'Supplier', default: null },
     categories: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Category' }],
     images: {
-      type: [{ type: String, trim: true, match: [/^https?:\/\/.+/i, "URL d'image invalide"] }],
+      type: [{ type: String, trim: true }],
       validate: {
         validator: (v) => v.length <= 10,
         message: 'Maximum 10 images par produit',

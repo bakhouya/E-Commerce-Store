@@ -35,6 +35,11 @@ const deleteCategory = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, null, 200, 'Catégorie supprimée avec succès.');
 });
 
+const getCategoryOptions = asyncHandler(async (req, res) => {
+  const categories = await categoryService.getCategoryOptions();
+  return ApiResponse.success(res, { categories });
+});
+
 module.exports = {
   getAllCategories,
   getCategoryById,
@@ -42,4 +47,5 @@ module.exports = {
   createCategory,
   updateCategory,
   deleteCategory,
+  getCategoryOptions,
 };

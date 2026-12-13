@@ -79,7 +79,7 @@ const processImage = async (file, folder = 'static') => {
 
     try {
         await sharp(file.buffer, { limitInputPixels: 50_000_000 }).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(filepath);
-    } catch (err) {
+    } catch {
         throw new ApiError(400, 'Image invalide ou corrompue.');
     }
     return `/uploads/${safeFolder}/${filename}`;
@@ -149,6 +149,16 @@ const processImages = async (files, folder = 'products') => {
   return saved;
 };
 // ================================================================================
-  
 
-module.exports = { uploadSingle, uploadMultiple, processImage, processImages, deleteImage, deleteImages } ;
+// ================================================================================
+// uploadFields: middleware for multiple named image fields
+// --------------------------------------------------------------------------------
+// Why?
+//   - Settings has 3 branding images (logo, favicon, banner), each in its own field.
+//   - Multer's .fields() accepts an array of { name, maxCount }.
+// Usage:
+//   uploadFields([{ name: 'logo', maxCount: 1 }, { name: 'favicon', maxCount: 1 }])
+// ================================================================================
+const uploadFields = (fields) => upload.fields(fields);
+
+module.exports = { uploadSingle, uploadMultiple, processImage, processImages, deleteImage, deleteImages, uploadFields } ;

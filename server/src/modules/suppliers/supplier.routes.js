@@ -35,6 +35,17 @@ router.get(
 /* ================================================================================ */
 /* ================================================================================ */
 router.get(
+  '/options',
+  protect,
+  requirePermission('supplier:read'),
+  cacheMiddleware('suppliers:options'),
+  supplierController.getSupplierOptions
+);
+/* ================================================================================ */
+
+/* ================================================================================ */
+/* ================================================================================ */
+router.get(
   '/:id',
   protect,
   requirePermission('supplier:read'),
@@ -48,7 +59,7 @@ router.get(
 /* ================================================================================ */
 // Write routes — invalidate cache
 /* ================================================================================ */
-const invalidateSupplierLists = invalidateCache(['suppliers:list', 'suppliers:active']);
+const invalidateSupplierLists = invalidateCache(['suppliers:list', 'suppliers:active', 'suppliers:options']);
 /* ================================================================================ */
 
 /* ================================================================================ */
@@ -70,7 +81,7 @@ router.put(
   protect,
   requirePermission('supplier:update'),
   validate(updateSupplierSchema),
-  invalidateCache(['suppliers:list', 'suppliers:active', (req) => `supplier:${req.params.id}`]),
+  invalidateCache(['suppliers:list', 'suppliers:active', 'suppliers:options', (req) => `supplier:${req.params.id}`]),
   supplierController.updateSupplier
 );
 /* ================================================================================ */
@@ -81,7 +92,7 @@ router.delete(
   '/:id',
   protect,
   requirePermission('supplier:delete'),
-  invalidateCache(['suppliers:list', 'suppliers:active', (req) => `supplier:${req.params.id}`]),
+  invalidateCache(['suppliers:list', 'suppliers:active', 'suppliers:options', (req) => `supplier:${req.params.id}`]),
   supplierController.deleteSupplier
 );
 /* ================================================================================ */

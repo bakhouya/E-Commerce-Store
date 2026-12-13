@@ -6,6 +6,7 @@
 const SUPPLIER_PUBLIC_FIELDS = 'name phone address telegram web is_active createdAt';
 const SUPPLIER_ACTIVE_FIELDS = 'name';
 const ALLOWED_UPDATE_FIELDS = ['name', 'phone', 'address', 'telegram', 'web', 'is_active'];
+const SUPPLIER_OPTION_FIELDS = 'name';
 /* ================================================================================ */
 
 
@@ -39,4 +40,5 @@ module.exports = {
   ALLOWED_UPDATE_FIELDS,
   SUPPLIER_AUDIT_ACTIONS,
   SUPPLIER_MESSAGES,
+  SUPPLIER_OPTION_FIELDS,
 };

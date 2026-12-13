@@ -4,7 +4,7 @@ const jwt       = require('jsonwebtoken');
 const User      = require('../../models/accounts/user.model');
 const ApiError  = require('../../utils/ApiError');
 const env       = require('../../config/env');
-
+const { applyChanges } = require('../../utils/applyChanges');
 const { log: auditLog } = require('../audit/audit.service');
 const { AUDIT_ACTIONS } = require('../audit/audit.constants');
 
@@ -214,7 +214,7 @@ const refresh = async (token, req = null) => {
     let decoded;
     try {
         decoded = jwt.verify(token, env.JWT_REFRESH_SECRET);
-    } catch (error) {
+    } catch {
         throw new ApiError(401, 'Refresh token invalide ou expiré. Veuillez vous reconnecter.');
     }
 
@@ -296,21 +296,19 @@ const updateProfile = async (userId, data, req = null) => {
 
     // Whitelist: only these fields can be updated
     const allowedFields = ['full_name', 'phone', 'avatar', 'email'];
-    allowedFields.forEach((field) => {
-        if (data[field] !== undefined) {user[field] = data[field];}
-    });
+
+    allowedFields.forEach((field) => { if (data[field] !== undefined) {user[field] = data[field];} });
 
     await user.save();
+
+    const modifications = applyChanges(user, data, allowedFields) ;
 
     if (Object.keys(modifications).length > 0) {
         auditLog({
             action: AUDIT_ACTIONS.PROFILE_UPDATE,
             req,
             actor: user,
-            metadata: {
-                modifications,
-                message: 'Mise à jour du profil effectuée',
-            },
+            metadata: {modifications, message: 'Mise à jour du profil effectuée' },
         });
     }
 

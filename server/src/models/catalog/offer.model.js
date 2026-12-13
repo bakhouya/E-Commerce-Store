@@ -46,11 +46,10 @@ const offerSchema = new mongoose.Schema(
 );
 
 // Enlever les doublons dans products
-offerSchema.pre('validate', function (next) {
+offerSchema.pre('validate', function () {
   if (this.products?.length) {
     this.products = [...new Set(this.products.map(String))];
   }
-  next();
 });
 
 // Indexes

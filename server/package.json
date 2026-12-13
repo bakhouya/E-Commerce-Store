@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [],
   "author": "",
@@ -35,9 +36,13 @@
     "pino-http": "^11.0.0",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",
+    "socket.io": "^4.8.4",
     "xss-sanitize": "^1.1.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "nodemon": "^3.1.14",
     "pino-pretty": "^13.2.0"
   }

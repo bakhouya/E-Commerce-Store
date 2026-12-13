@@ -21,7 +21,13 @@ router.get(
   cacheMiddleware((req) => `categories:list:${JSON.stringify(req.query)}`),
   categoryController.getAllCategories
 );
-
+router.get(
+  '/options',
+  protect,
+  requirePermission('category:read'),
+  cacheMiddleware('categories:options'),
+  categoryController.getCategoryOptions
+);
 router.get(
   '/:id',
   protect,
@@ -31,7 +37,7 @@ router.get(
 );
 
 // Write (with upload)
-const invalidateCategoryLists = invalidateCache(['categories:list', 'categories:active']);
+const invalidateCategoryLists = invalidateCache(['categories:list', 'categories:active', 'categories:options']);
 
 router.post(
   '/',
@@ -49,7 +55,7 @@ router.put(
   requirePermission('category:update'),
   uploadSingle('image'),
   validate(updateCategorySchema),
-  invalidateCache(['categories:list', 'categories:active', (req) => `category:${req.params.id}`]),
+  invalidateCache(['categories:list', 'categories:active', 'categories:options', (req) => `category:${req.params.id}`]),
   categoryController.updateCategory
 );
 
@@ -57,7 +63,7 @@ router.delete(
   '/:id',
   protect,
   requirePermission('category:delete'),
-  invalidateCache(['categories:list', 'categories:active', (req) => `category:${req.params.id}`]),
+  invalidateCache(['categories:list', 'categories:active', 'categories:options', (req) => `category:${req.params.id}`]),
   categoryController.deleteCategory
 );
 

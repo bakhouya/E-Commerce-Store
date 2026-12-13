@@ -3,9 +3,10 @@
 // ================================================================================
 // category.constants: shared constants for the categories module
 // ================================================================================
-const CATEGORY_PUBLIC_FIELDS = 'title slug description image is_active createdAt';
-const CATEGORY_ACTIVE_FIELDS = 'title slug description image';
-const ALLOWED_UPDATE_FIELDS = ['title', 'slug', 'description', 'image', 'is_active'];
+const CATEGORY_PUBLIC_FIELDS  = 'title slug description image is_active createdAt';
+const CATEGORY_ACTIVE_FIELDS  = 'title slug description image';
+const ALLOWED_UPDATE_FIELDS   = ['title', 'slug', 'description', 'image', 'is_active'];
+const CATEGORY_OPTION_FIELDS  = 'title';
 
 const CATEGORY_AUDIT_ACTIONS = {
   CATEGORY_CREATED: 'category:created',
@@ -29,4 +30,5 @@ module.exports = {
   ALLOWED_UPDATE_FIELDS,
   CATEGORY_AUDIT_ACTIONS,
   CATEGORY_MESSAGES,
+  CATEGORY_OPTION_FIELDS,
 };

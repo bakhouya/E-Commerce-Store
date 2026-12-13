@@ -76,6 +76,12 @@ const ORDER_STATUSES = [
         description: 'Commande remboursée au client.',
         color: '#6B7280', 
     },
+    {
+        title: 'Échec',
+        code: 'failed',
+        description: 'La livraison a échoué (client injoignable, etc.).',
+        color: '#DC2626', 
+    },
 
 ];
 /* ================================================================================ */
