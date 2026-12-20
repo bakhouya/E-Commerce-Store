@@ -18,6 +18,11 @@ const getActiveOffers = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, { offers });
 });
 
+const getActiveOfferById = asyncHandler(async (req, res) => {
+  const offer = await offerService.getActiveOfferById(req.params.id);
+  return ApiResponse.success(res, { offer });
+});
+
 const getActiveOffersByProduct = asyncHandler(async (req, res) => {
   const offers = await offerService.getActiveOffersByProduct(req.params.productId);
   return ApiResponse.success(res, { offers });
@@ -42,6 +47,7 @@ module.exports = {
   getAllOffers,
   getOfferById,
   getActiveOffers,
+  getActiveOfferById,
   getActiveOffersByProduct,
   createOffer,
   updateOffer,

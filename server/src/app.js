@@ -40,7 +40,7 @@ jerant(app, {
 });
 // ========================================================================================
 
-
+const visitorRoutes     = require('./modules/visitors/visitor.routes');
 const authRoutes        = require('./modules/auth/auth.routes');
 const auditRoutes       = require('./modules/audit/audit.routes');
 const userRoutes        = require('./modules/users/user.routes');
@@ -55,7 +55,12 @@ const productRoutes     = require('./modules/products/product.routes');
 const offerRoutes       = require('./modules/offers/offer.routes');
 const cartRoutes        = require('./modules/carts/cart.routes');
 const orderRoutes       = require('./modules/orders/order.routes');
-const notificationRoutes = require('./modules/notifications/notification.routes');
+const notificationRoutes  = require('./modules/notifications/notification.routes');
+const expenseTypeRoutes   = require('./modules/expense-types/expense-type.routes');
+const transactionRoutes   = require('./modules/transactions/transaction.routes');
+const expenseRoutes       = require('./modules/expenses/expense.routes');
+const refundRoutes = require('./modules/refunds/refund.routes');
+const roleRoutes = require('./modules/roles/role.routes');
 
 // ========================================================================================
 /* Security & Parsing */
@@ -87,6 +92,8 @@ app.get('/health', (req, res) => res.json({ status: 'ok', uptime: process.uptime
 // ========================================================================================
 // Routes
 // ========================================================================================
+app.use('/api/v1/visitors', visitorRoutes);
+app.use('/api/v1/roles', roleRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/audit-logs', auditRoutes);
 app.use('/api/v1/users', userRoutes);
@@ -102,6 +109,10 @@ app.use('/api/v1/offers', offerRoutes);
 app.use('/api/v1/cart', cartRoutes);
 app.use('/api/v1/orders', orderRoutes);
 app.use('/api/v1/notifications', notificationRoutes);
+app.use('/api/v1/expense-types', expenseTypeRoutes);
+app.use('/api/v1/transactions', transactionRoutes);
+app.use('/api/v1/expenses', expenseRoutes);
+app.use('/api/v1/refunds', refundRoutes);
 // ========================================================================================
 
 // ========================================================================================

@@ -1,7 +1,14 @@
 
 
-const Category = require('../../models/catalog/category.model');
-const ApiError = require('../../utils/ApiError');
+const Category                                  = require('../../models/catalog/category.model');
+const ApiError                                  = require('../../utils/ApiError');
+const { getPagination, buildPaginationMeta }    = require('../../utils/pagination');
+const { findCategoryOrThrow }                   = require('./category.helpers');
+const { logAction }                             = require('../../utils/auditLog');
+const { processImage, deleteImage }             = require('../../middlewares/upload.middleware');
+const { buildFileUrl }                          = require('../../utils/file');
+const { applyChanges }                          = require('../../utils/applyChanges');
+const { slugify }                               = require('../../utils/slugify');
 const {
   CATEGORY_PUBLIC_FIELDS,
   CATEGORY_ACTIVE_FIELDS,
@@ -10,13 +17,6 @@ const {
   CATEGORY_MESSAGES,
   CATEGORY_OPTION_FIELDS,
 } = require('./category.constants');
-const { getPagination, buildPaginationMeta } = require('../../utils/pagination');
-const { findCategoryOrThrow, slugify } = require('./category.helpers');
-const { logAction } = require('../../utils/auditLog');
-const { processImage, deleteImage } = require('../../middlewares/upload.middleware');
-const { buildFileUrl } = require('../../utils/file');
-const { applyChanges } = require('../../utils/applyChanges');
-
 
 
 
@@ -93,7 +93,8 @@ const createCategory = async (data, file = null, req = null, actor = null) => {
     const { title, description, is_active } = data;
     const exists = await Category.findByTitle(title);
     if (exists) throw new ApiError(409, CATEGORY_MESSAGES.ALREADY_EXISTS);
-    const slug = data.slug ? data.slug : slugify(title);
+    // Auto-generate the slug from the title
+    const slug = slugify(title);
     const imagePath = await processImage(file, 'categories');
 
     let category;
@@ -116,6 +117,7 @@ const createCategory = async (data, file = null, req = null, actor = null) => {
 // updateCategory: admin updates a category (optionally replaces the image)
 // ================================================================================
 const updateCategory = async (categoryId, data, file = null, req = null, actor = null) => {
+  
   const category = await findCategoryOrThrow(categoryId);
   const oldImage = category.image;
 

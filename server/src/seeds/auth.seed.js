@@ -26,6 +26,8 @@ const seedAuth = async () => {
 
   // 3. Permissions
   const permissions = await Permission.insertMany([
+
+    { label: 'visitor:read', title: 'Voir les visiteurs', description: 'Consulter les statistiques des visiteurs' },
     // User
     { label: 'user:read',   title: 'Voir les utilisateurs',    description: 'Consulter la liste des utilisateurs' },
     { label: 'user:create', title: 'Créer un utilisateur',     description: 'Ajouter de nouveaux utilisateurs' },
@@ -93,6 +95,30 @@ const seedAuth = async () => {
     { label: 'order:read',   title: 'Voir les commandes',    description: 'Consulter la liste des commandes' },
     { label: 'order:update', title: 'Modifier une commande', description: 'Mettre à jour le statut des commandes' },
     { label: 'order:delete', title: 'Supprimer une commande', description: 'Supprimer des commandes' },
+
+    { label: 'expense-type:read',   title: 'Voir les types de dépense',    description: 'Consulter les types de dépense' },
+    { label: 'expense-type:create', title: 'Créer un type de dépense',    description: 'Ajouter des types de dépense' },
+    { label: 'expense-type:update', title: 'Modifier un type de dépense', description: 'Éditer les types de dépense' },
+
+    { label: 'transaction:read',   title: 'Voir les transactions',    description: 'Consulter la liste des transactions' },
+    { label: 'transaction:update', title: 'Modifier une transaction', description: 'Éditer les transactions manuelles' },
+    { label: 'transaction:delete', title: 'Supprimer une transaction', description: 'Supprimer les transactions manuelles' },
+
+    { label: 'expense:read',   title: 'Voir les dépenses',    description: 'Consulter la liste des dépenses' },
+    { label: 'expense:create', title: 'Créer une dépense',    description: 'Ajouter de nouvelles dépenses' },
+    { label: 'expense:update', title: 'Modifier une dépense', description: 'Éditer les dépenses existantes' },
+    { label: 'expense:delete', title: 'Supprimer une dépense', description: 'Supprimer des dépenses' },
+
+    { label: 'refund:read',   title: 'Voir les remboursements',    description: 'Consulter la liste des remboursements' },
+    { label: 'refund:create', title: 'Créer un remboursement',    description: 'Ajouter de nouveaux remboursements' },
+    { label: 'refund:update', title: 'Modifier un remboursement', description: 'Éditer les remboursements existants' },
+    { label: 'refund:delete', title: 'Supprimer un remboursement', description: 'Supprimer des remboursements' },
+
+    { label: 'role:read',   title: 'Voir les rôles',    description: 'Consulter la liste des rôles' },
+    { label: 'role:create', title: 'Créer un rôle',    description: 'Ajouter de nouveaux rôles' },
+    { label: 'role:update', title: 'Modifier un rôle', description: 'Éditer les rôles existants' },
+    { label: 'role:delete', title: 'Supprimer un rôle', description: 'Supprimer des rôles' },
+
   ]);
   logger.info({ count: permissions.length }, 'Permissions created');
 

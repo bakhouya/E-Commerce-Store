@@ -20,11 +20,5 @@ const findCategoryOrThrow = async (categoryId) => {
  
 
 
-// ================================================================================
-// slugify: build a URL-friendly slug from a title
-// ================================================================================
-const slugify = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-// ================================================================================
 
-
-module.exports = { findCategoryOrThrow, slugify };
+module.exports = { findCategoryOrThrow };

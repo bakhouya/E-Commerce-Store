@@ -102,4 +102,19 @@ settingsSchema.statics.updateSettings = async function (data) {
   });
 };
 
+
+/* ================================================================================
+ * Static: get
+ * --------------------------------------------------------------------------------
+ * Returns the singleton document.
+ * Creates it on first call so the app never crashes for a missing config.
+ * ================================================================================ */
+settingsSchema.statics.get = async function () {
+  let settings = await this.findOne();
+  if (!settings) {
+    settings = await this.create({ title: 'Ma Boutique' });
+  }
+  return settings;
+};
+
 module.exports = mongoose.model('Settings', settingsSchema);

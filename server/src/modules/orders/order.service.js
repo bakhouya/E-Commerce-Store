@@ -11,6 +11,8 @@ const { findOrderOrThrow, findOrderByTrackingCode } = require('./order.helpers')
 const { buildOrderItems, computeItemsChanges }      = require('../../utils/order');
 const { applyChanges }                              = require('../../utils/applyChanges');
 const { calculateShipping }                         = require('../../utils/shipping');
+const { createTransaction }                         = require('../transactions/transaction.service');
+const { invalidateTransactionCache }                = require('../../utils/transactionCache');
 const {
   reserveStock,
   releaseReservation,
@@ -42,29 +44,37 @@ const escapeRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // ================================================================================
 const createOrder = async ({ userId = null, sessionId = null, data }, req = null, actor = null) => {
 
+    /* get */
     const cartFilter = userId ? { user: userId, is_active: true } : { session_id: sessionId, is_active: true };
 
+    /* get active city & order status has code pending */
     const [city, pendingStatus] = await Promise.all([
         City.findOne({ _id: data.city, is_active: true }).lean(),
         OrderStatus.findOne({ code: 'pending', is_active: true }).lean(),
     ]);
+
+    /* check if not exist city & order status return errors not found */
     if (!city) throw new ApiError(404, ORDER_MESSAGES.CITY_NOT_FOUND);
     if (!pendingStatus) throw new ApiError(404, ORDER_MESSAGES.STATUS_NOT_FOUND);
 
+    /* start session for this order */
     const session = await Order.startSession();
     let orderId;
 
     try {
         await session.withTransaction(async () => {
+        // Get cart data by session & check if not exist return error empty cart   
         const cart = await Cart.findOne(cartFilter).session(session);
         if (!cart || !cart.items?.length) {
             throw new ApiError(400, ORDER_MESSAGES.EMPTY_CART);
         }
-
+        // get items & sybtotal from build order items method
         const { items, subtotal } = await buildOrderItems(cart.items);
+        // get cost shippings from calculate shipping 
         const { cost: shipping } = await calculateShipping(subtotal);
+        // calculate total order
         const total = Math.round((subtotal + shipping) * 100) / 100;
-
+        // create new order with items & total price
         const [order] = await Order.create([{
             user: userId || null,
             session_id: userId ? null : sessionId,
@@ -81,23 +91,19 @@ const createOrder = async ({ userId = null, sessionId = null, data }, req = null
         }], { session });
 
         orderId = order._id;
-
+        // save reserveStock for track stock variant
         for (const item of items) {
             await reserveStock(item.variant, order._id, item.quantity, session);
         }
-
+        // empty items cart for some session items = []
         const res = await Cart.updateOne(
             { _id: cart._id, 'items.0': { $exists: true } },
             { $set: { items: [] } },
             { session }
         );
-        if (res.modifiedCount === 0) {
-            throw new ApiError(409, 'Cart already processed');
-        }
+        if (res.modifiedCount === 0) {throw new ApiError(409, 'Cart already processed');}
         });
-    } finally {
-        await session.endSession();
-    }
+    } finally {await session.endSession();}
 
     const order = await getOrderById(orderId);
 
@@ -108,7 +114,7 @@ const createOrder = async ({ userId = null, sessionId = null, data }, req = null
             message: `Commande ${order.tracking_code} créée.`,
             data: { order_id: order._id, tracking_code: order.tracking_code },
             audience: NOTIFICATION_AUDIENCES.PERMISSION_ORDER_READ,
-            created_by: null,
+            created_by: order.customer_name,
         });
     } catch (err) {
         logger.error({ err, orderId }, 'Failed to create notification');
@@ -120,7 +126,10 @@ const createOrder = async ({ userId = null, sessionId = null, data }, req = null
         ORDER_MESSAGES.CREATED(order.tracking_code)
     );
 
-    return order;
+    return {
+        order,
+        invoice_url: `/api/v1/orders/${order._id}/invoice`,
+    };
 };
 
 // ================================================================================
@@ -145,14 +154,14 @@ const getAllOrders = async (query = {}) => {
     if (query.from || query.to) {
         filter.createdAt = {};
         if (query.from) {
-        const from = new Date(query.from);
-        if (isNaN(from)) throw new ApiError(400, 'Date "from" invalide.');
-        filter.createdAt.$gte = from;
+            const from = new Date(query.from);
+            if (isNaN(from)) throw new ApiError(400, 'Date "from" invalide.');
+            filter.createdAt.$gte = from;
         }
         if (query.to) {
-        const to = new Date(query.to);
-        if (isNaN(to)) throw new ApiError(400, 'Date "to" invalide.');
-        filter.createdAt.$lte = to;
+            const to = new Date(query.to);
+            if (isNaN(to)) throw new ApiError(400, 'Date "to" invalide.');
+            filter.createdAt.$lte = to;
         }
     }
 
@@ -248,6 +257,29 @@ const updateOrderStatus = async (orderId, statusId, req = null, actor = null) =>
         }
         if (newStatus.code === 'delivered') {
             await deliverReservation(order._id, session);
+
+            // Record the income transaction INSIDE the session (atomic)
+            await createTransaction({
+                type: 'income',
+                source: 'order',
+                debit: 0,
+                credit: order.total,
+                description: `Paiement commande ${order.tracking_code}`,
+                reference: order._id,
+                referenceModel: 'Order',
+                payment_method: order.payment_method || 'cod',
+                created_by: actor?._id || null,
+                date: new Date(),
+                metadata: {
+                    order_tracking_code: order.tracking_code,
+                    order_total: order.total,
+                    from_status: currentStatus.code,
+                    to_status: newStatus.code,
+                },
+            },
+            session
+            );
+            invalidateTransactionCache();
         }
         if (newStatus.code === 'cancelled') {
             await releaseReservation(order._id, session);
@@ -412,6 +444,9 @@ const updateOrder = async (orderId, data, req = null, actor = null) => {
     return getOrderById(orderId);
 
 };
+
+
+
 
 module.exports = {
   createOrder,

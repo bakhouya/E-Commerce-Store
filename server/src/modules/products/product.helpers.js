@@ -43,6 +43,7 @@ const shapeProductListItem = (product, offers = []) => {
   };
 };
 const shapeProductDetail = (product, offers = []) => {
+
   const variants = (product.variants || []).map((v) => {
     const { price, oldPrice, discount } = calculateDiscountedPrice(v.price, offers);
     return { ...v, price, oldPrice, discount };
@@ -58,6 +59,7 @@ const shapeProductDetail = (product, offers = []) => {
     oldPrice: firstVariant?.oldPrice ?? null,
     discount: firstVariant?.discount ?? 0,
   };
+  
 };
 const toScalar = (v) => {
   if (typeof v === 'string') return v;

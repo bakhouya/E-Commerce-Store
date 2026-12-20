@@ -19,6 +19,7 @@ const {
   PRODUCT_PUBLIC_FIELDS,
   ALLOWED_UPDATE_FIELDS,
   PRODUCT_AUDIT_ACTIONS,
+  ALLOWED_PUBLIC_VARIANT,
   PRODUCT_MESSAGES,
 } = require('./product.constants');
 
@@ -179,13 +180,14 @@ const getPublicProductById = async (productId) => {
         .select(PRODUCT_PUBLIC_FIELDS)
         .populate('categories', 'title slug')
         .populate('supplier', 'name')
-        .populate('variants')
+        .populate('variants', ALLOWED_PUBLIC_VARIANT)
         .lean();
 
     if (!product) throw new ApiError(404, PRODUCT_MESSAGES.NOT_FOUND);
 
     const offers = await Offer.findActiveByProduct(product._id);
     return shapeProductDetail(product, offers);
+
 };
 // ================================================================================
 // getActiveProducts: public list (with pagination + variants)

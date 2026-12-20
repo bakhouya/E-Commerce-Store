@@ -13,6 +13,9 @@
   "license": "ISC",
   "dependencies": {
     "@exortek/express-mongo-sanitize": "^4.0.0",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
@@ -34,6 +37,8 @@
     "node-cache": "^5.1.2",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
+    "puppeteer": "^26.3.0",
+    "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",
     "socket.io": "^4.8.4",

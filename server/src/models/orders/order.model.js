@@ -169,7 +169,7 @@ orderSchema.index({ phone: 1 });
 // ================================================================================
 orderSchema.statics.generateTrackingCode = function () {
   const random = crypto.randomBytes(4).toString('hex').toUpperCase();
-  return `ORD-${random}`;
+  return `${random}`;
 };
 
 module.exports = mongoose.model('Order', orderSchema);

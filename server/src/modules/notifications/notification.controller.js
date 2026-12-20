@@ -1,7 +1,7 @@
 
 
-const asyncHandler = require('../../utils/asyncHandler');
-const ApiResponse = require('../../utils/ApiResponse');
+const asyncHandler        = require('../../utils/asyncHandler');
+const ApiResponse         = require('../../utils/ApiResponse');
 const notificationService = require('./notification.service');
 
 const getNotifications = asyncHandler(async (req, res) => {

@@ -64,4 +64,6 @@ router.delete(
   orderController.deleteOrder
 );
 
+router.get('/:id/invoice', orderController.getInvoice);
+
 module.exports = router;

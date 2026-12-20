@@ -32,17 +32,18 @@ const shapeOfferProducts = async (products, offer) => {
     return products.map((p) => {
     const variant = firstVariantByProduct.get(p._id.toString());
     const originalPrice = variant?.price || 0;
-    const { final, discount } = calculateDiscountedPrice(originalPrice, [offer]);
+    const { price, oldPrice, discount } = calculateDiscountedPrice(originalPrice, [offer]);
 
     return {
       _id: p._id,
       title: p.title,
       description: p.description,
       image: buildFileUrl(p.images?.[0]),
-      price: final,          
-      oldPrice: originalPrice,
+      price,               
+      oldPrice,
       discount,
     };
+
   });
 
 };

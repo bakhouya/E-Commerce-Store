@@ -89,6 +89,36 @@ const getActiveOffers = async () => {
 };
 
 // ================================================================================
+// getActiveOfferById: public offer by ID (active only, with shaped products)
+// --------------------------------------------------------------------------------
+// Why?
+//   - Used on the offer page (public, no auth).
+//   - Only active offers are returned.
+//   - Products are shaped the same way as in getActiveOffers (list shape).
+// ================================================================================
+const getActiveOfferById = async (offerId) => {
+
+    const now = new Date();
+
+    const offer = await Offer.findOne({
+      _id: offerId,
+      is_active: true,
+      start_date: { $lte: now },
+      end_date: { $gte: now },
+    }).select(OFFER_PUBLIC_FIELDS).lean();
+
+    if (!offer) throw new ApiError(404, OFFER_MESSAGES.NOT_FOUND);
+
+    const products = await Product.find({ _id: { $in: offer.products } })
+      .select('title description images')
+      .lean();
+
+    const shapedProducts = await shapeOfferProducts(products, offer);
+    return { ...offer, products: shapedProducts };
+
+};
+
+// ================================================================================
 // getActiveOffersByProduct: active offers for one product (with shaped products)
 // ================================================================================
 const getActiveOffersByProduct = async (productId) => {
@@ -153,10 +183,12 @@ const deleteOffer = async (offerId, req = null, actor = null) => {
 
 };
 
+
 module.exports = {
   getAllOffers,
   getOfferById,
   getActiveOffers,
+  getActiveOfferById,
   getActiveOffersByProduct,
   createOffer,
   updateOffer,

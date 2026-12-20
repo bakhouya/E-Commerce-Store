@@ -19,6 +19,12 @@ router.get(
   offerController.getActiveOffersByProduct
 );
 
+router.get(
+  '/active/:id',
+  cacheMiddleware((req) => `offers:active:${req.params.id}`),
+  offerController.getActiveOfferById
+);
+
 // ================================================================================
 // Admin routes
 // ================================================================================
