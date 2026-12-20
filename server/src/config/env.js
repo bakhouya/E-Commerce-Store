@@ -50,4 +50,5 @@ module.exports = {
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN,
   BCRYPT_SALT: Number(process.env.BCRYPT_SALT) || 12,
   CSRF_SECRET: process.env.CSRF_SECRET,
+  APP_URL: process.env.APP_URL || 'http://localhost:5000',
 };

@@ -28,7 +28,10 @@ const logger    = require('./logger');
 const connectDB = async () => {
   try {
     // Connect using the URI from environment variables
-    const conn = await mongoose.connect(env.MONGO_URI);
+    const conn = await mongoose.connect(env.MONGO_URI, {
+      autoSelectFamily: false,
+      serverSelectionTimeoutMS: 30000
+    });
 
     // Log a safe, non-sensitive success message
     logger.info('Database connected');

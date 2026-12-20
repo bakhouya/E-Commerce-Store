@@ -1,3 +1,5 @@
+
+
 // ================================================================================
 // ApiResponse: standardizes the shape of HTTP responses
 // --------------------------------------------------------------------------------
@@ -43,8 +45,7 @@ class ApiResponse {
   static error(res, message, statusCode = 500, details = null) {
     return res.status(statusCode).json({
       success: false,
-      message,
-      ...(details && { details }),
+      message, ...(details && { details }),
     });
   }
 }

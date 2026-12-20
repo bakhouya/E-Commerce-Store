@@ -6,7 +6,7 @@ const notFound = (req, res, next) => {
   next(new ApiError(404, `Route not found: ${req.originalUrl}`));
 };
 
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res, _next) => {
   let { statusCode = 500, message, details } = err;
 
   if (err.name === 'CastError') {
