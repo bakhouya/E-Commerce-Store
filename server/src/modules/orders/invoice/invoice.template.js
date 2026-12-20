@@ -105,7 +105,7 @@ const buildInvoiceHTML = (order, settings, logoDataUri, qrDataUri) => {
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>Commande ${esc(order.tracking_code || 'N/A')} - ${esc(order.customer_name || 'Client')}</title>
+    <title>Bon de commande ${esc(order.tracking_code || 'N/A')} - ${esc(order.customer_name || 'Client')}</title>
     <style>
     ${getInvoiceCSS()}
     </style>
