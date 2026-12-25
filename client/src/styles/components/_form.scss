@@ -1,0 +1,248 @@
+
+
+
+.input_field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.input_wrapper {
+    position: relative ;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 53px;
+    border: 1.5px solid $color_border ;
+    @include radius_large();
+    overflow: hidden;
+    background-color: rgba($color_primary, 0.04);
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    &.input_wrapper_error {border-color: $color_danger ;}
+
+    .input_icon {
+        position: absolute ;
+        inset-inline-start: 12px ;
+        inset-block-start: 16px ;
+        width: 20px ;
+        flex-shrink: 0;
+        color: $color_muted;
+        transition: color 0.2s;
+    }
+
+    input {
+        flex: 1;
+        width: 100% !important ;
+        height: 51px;
+        padding: 0;
+        padding-inline-start: 43px ;
+        color: $color_text;
+        background: transparent;
+        border: 0;
+        outline: none;
+        font-size: $fs_base ;
+        
+        &::placeholder {
+            color: $color_subtle;
+        }
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &:focus-within {
+        border-color: $color_primary;
+        background: rgba($color_primary, 0.035);
+        .input_icon {
+            color: $color_primary ;
+        }
+    }
+}
+.password_toggle {
+    position: absolute ;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inset-inline-end: 10px ;
+    inset-block-start: 8px ;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: $color_muted;
+    background: transparent;
+    border: 0;
+    border-radius: $radius_md;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    &:hover {
+        color: $color_primary;
+        background: $color_hover;
+    }
+}
+
+
+
+
+
+$upload_box : 70px ;
+
+.image_row {
+    @include flex(column, auto, auto, $space_1);
+    position: relative ;
+}
+.driver{
+    width: 100% ;
+    height: 1px ;
+    background-color: $color_border ;
+}
+.image_row_label {
+  @include flex(column, auto, auto, 2px);
+  @include media_below_md {
+    flex: none;
+  }
+}
+.image_row_body {
+    @include flex(row, center, auto, $space_4);
+    position: relative ;
+}
+.upload_image, .image_row_empty {
+    @include flex_center();
+    height: $upload_box ;
+    width: 50% ;
+    @include radius() ;
+    border: 2px dashed $color_border ;
+    cursor: pointer ;
+    background-color: $color_hover ;
+    @include can_hover {
+        &:hover {
+            border-color: $color_primary;
+        }
+    }
+}
+.image_row_preview {
+    position: relative;
+    height: $upload_box ;
+    @include radius() ;
+    background: $bg_color;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color $dur_base $ease_smooth;
+
+    @include can_hover {
+        &:hover {
+            .image_row_empty { color: $color_primary; }
+            .image_row_change, .image_row_remove { opacity: 1; }
+        }
+    }
+
+    &.is_uploading {
+        cursor: wait;
+        .image_row_change { display: none; }
+    }
+
+}
+.image_row_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    @include radius() ;
+}
+.image_row_empty {
+    @include flex_center;
+    flex-direction: column ;
+    gap: $space_1;
+    height: $upload_box ;
+    width: 50% ;
+    @include flex_center();
+    color: $color_muted;
+    @include text_caption;
+    transition: color $dur_base $ease_smooth;
+    padding: $space_2;
+    text-align: center;
+    @include radius() ;
+}
+.image_row_remove {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    @include flex_center;
+    @include interactive;
+    @include focus_visible_only;
+
+    width: 22px;
+    height: 22px;
+    @include radius_large() ;
+    background: rgba($color_danger, 0.9);
+    color: $color_white;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0;
+
+    @include can_hover {
+        &:hover { background: $color_danger; }
+    }
+
+}
+@include reduced_motion {
+  .image_row_preview,
+  .image_row_empty,
+  .image_row_change,
+  .image_row_progress,
+  .image_row_progress_fill { transition: none; animation: none; }
+}
+
+
+
+
+
+
+.field_switch {
+
+    @include flex(row, center, flex-start, $space_3);
+    cursor: pointer;
+    user-select: none;
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+    &_track {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        border-radius: 999px;
+        background: darken($color_hover , 5%);
+        transition: background $dur_base $ease_smooth;
+        flex-shrink: 0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            inset-inline-start: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: $color_white;
+            box-shadow: $shadow_sm;
+            transition: transform $dur_base $ease_smooth;
+        }
+    }
+    input:checked + &_track {
+        background: $color_primary ;
+        &::after {
+         transform: translateX(20px);
+        }
+    }
+    &_label {
+        @include text_small;
+        @include flex(row, center, flex-start, $space_2);
+        color: $color_text;
+    }
+
+}
+@include reduced_motion {
+  .field_switch { transition: none; animation: none; }
+}

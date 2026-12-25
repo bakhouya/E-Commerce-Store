@@ -1,0 +1,44 @@
+
+
+
+
+.tabs {
+    // position: sticky ;
+    // top: 100px ;
+    width: 340px ;
+    @include flex(column, auto, flex-start, $space_1);
+    border-inline-end: 1px solid $color_border ;
+    padding: $space_4 ;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tab {
+    @include flex(grid, center, start, $space_3);
+    @include interactive;
+    @include focus_visible_only;
+
+    padding: $space_3 $space_3;
+    @include radius_large() ;
+    background: transparent;
+    border: 1px solid transparent ;
+    cursor: pointer;
+    white-space: nowrap;
+    width: 100% ;
+    position: relative ;
+    > svg, &_label {
+        position: relative;
+        z-index: 1;
+    }
+    &_active {
+        color: $color_primary ;
+    }
+    &_bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        @include radius_large() ;
+        background: linear-gradient( 135deg, rgba($color_primary, 0.08), rgba($color_primary, 0.06));
+        border: 1px solid rgba($color_primary, 0.1);
+    }
+}

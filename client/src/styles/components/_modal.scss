@@ -1,0 +1,114 @@
+
+
+
+.modal_root {
+    position: fixed;
+    inset: 0;
+    z-index: $z_modal ;
+    @include flex_center;
+    padding: $space_4 ;
+}
+.modal_backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba($color_black, 0.6);
+    backdrop-filter: blur(4px);
+}
+.modal_dialog {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    @include card ;
+    @include radius() ;
+    box-shadow: $shadow_lg ;
+    background: $base_color ;
+    overflow: hidden;
+    z-index: 1 ;
+    &_sm { max-width: 400px; }
+    &_md { max-width: 560px; }
+    &_lg { max-width: 760px; }
+
+}
+.modal_header {
+    @include flex(row, center, space-between, $space_3);
+    padding: $space_4 ;
+    border-bottom: $border_width_thin solid $color_border ;
+}
+.modal_close {
+    @include flex_center;
+    @include interactive;
+    @include focus_visible_only;
+    width: 32px;
+    height: 32px;
+    @include radius_large() ;
+    background: $bg_color ;
+    border: 1px solid $color_border ;
+    // border: none;
+    color: $color_muted;
+    cursor: pointer;
+
+    @include can_hover {
+        &:hover { background: rgba($color_ink, 0.06); color: $color_ink; }
+    }
+}
+.modal_body {
+  flex: 1;
+  overflow-y: auto ;  
+}
+.form_modal_form {
+    display: flex;
+    flex-direction: column;  
+}
+.form_modal_body {
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(100vh - 220px);
+    padding: $space_4 ;
+}
+.form_modal_footer {
+  @include flex(row, center, flex-end, $space_3);
+  padding: $space_3 ;
+  border-top: $border_width_thin solid $color_border ;
+  background: $bg_color ;
+}
+
+
+
+
+.confirm_modal {
+    @include flex(column, center, center, $space_3);
+    text-align: center;
+    padding: $space_3 ;
+}
+.confirm_modal_icon {
+  @include flex_center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba($color_danger, 0.1);
+  color: $color_danger;
+
+  &.text_warning {
+    background: rgba($color_warning, 0.1);
+    color: $color_warning;
+  }
+
+  &.text_info {
+    background: rgba($color_info, 0.1);
+    color: $color_info;
+  }
+}
+.confirm_modal_actions {
+    @include flex(row, center, center, $space_3);
+    width: 100%;
+    margin-top: $space_2 ;
+
+    @include media_below_sm {
+        flex-direction: column-reverse;
+        gap: $space_2;
+        button {
+        width: 100%;
+        }
+    }
+}

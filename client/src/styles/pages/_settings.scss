@@ -1,0 +1,62 @@
+
+
+
+
+
+.settings_page, .admin_page {
+    @include flex(column, stretch, flex-start, 0);
+}
+.page_header {
+  @include flex(column, flex-start, flex-start, $space_1);
+}
+
+
+.settings_form, .card_page {
+    border: 1px solid $color_border ;
+    background-color: $base_color ;
+    @include radius() ;
+    @include flex(grid, auto, flex-start, 0);
+    position: relative;
+    // box-shadow: $shadow_sm ;
+
+}
+.content_form {
+    @include flex(column, auto, auto, $space_4);
+    padding:  $space_3 $space_5 ;
+    flex: 1 ;
+}
+.settings_content {
+    position: relative ;
+}
+.settings_section {
+  @include flex(column, stretch, flex-start, $space_4);
+}
+.form_header {
+    border-bottom: 1px solid $color_border ;
+    padding-bottom: $space_3 ;
+    @include flex(grid, center, space-between, $space_4);
+}
+.settings_section_title {
+    @include text_h6 ;
+    margin: 0 ;   
+}
+.settings_footer {
+  @include flex(row, center, space-between, $space_4);
+  padding-top: $space_4;
+  border-top: $border_width_thin solid $color_line;
+  flex-wrap: wrap;
+}
+
+
+
+
+
+.branding_grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(220px, 1fr));
+    gap: $space_3 ;
+}
+.branding_rows {
+    @include flex(column, auto, auto, $space_4);
+}
+

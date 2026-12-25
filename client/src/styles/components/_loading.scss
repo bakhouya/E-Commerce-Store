@@ -1,0 +1,124 @@
+
+
+
+.loading_overflow {
+    position: fixed;
+    inset: 0;
+    @include flex_center;
+    background-color: rgba($color_black, 0.55);
+    z-index: 2000 ;
+}
+.loader {
+    --size: 1px;
+
+    width: calc(48 * var(--size));
+    height: calc(48 * var(--size));
+    border: calc(2 * var(--size)) solid $base_color;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    animation: rotation 2s ease-in-out infinite;
+}
+.loader::after, .loader::before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: $color_primary;
+    width: calc(6 * var(--size));
+    height: calc(6 * var(--size));
+    border-radius: 50%;
+}
+.loader::before {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+}
+@keyframes rotation {
+    // 0% {
+    //     transform: rotate(0deg);
+    // }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+
+
+
+.empty_state {
+  @include flex_center;
+  flex-direction: column;
+  gap: $space_2 ;
+  padding: $space_6 $space_4;
+  text-align: center;
+  height: 460px ;
+  &_sm { padding: $space_4; }
+  &_lg { padding: $space_8 $space_4; }
+}
+.empty_state_icon {
+    @include flex_center;
+    width: 80px;
+    height: 80px;
+    @include radius_large() ;
+    background: rgba($color_primary, 0.08);
+    color: $color_primary;
+    margin-bottom: $space_2;
+
+    &_sm { width: 56px; height: 56px; }
+    &_lg { width: 96px; height: 96px; }
+}
+.empty_state_action {
+    margin-top: $space_2;
+}
+
+
+.loading_state_skeleton {
+  @include flex(column, stretch, flex-start, $space_3);
+  width: 100%;
+}
+.loading_skeleton {
+    width: 100%;
+    @include radius() ;
+    background: $bg_color ;
+    border: 1px solid $color_border ;
+    background-size: 400% 100%;
+    animation: skeleton_loading 1.4s ease infinite;
+}
+@keyframes skeleton_loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+.loading_state_spinner {
+    @include flex_center;
+    flex-direction: column;
+    gap: $space_3;
+    padding: $space_6;
+    color: $color_muted;
+    @include text_small;
+}
+
+@include reduced_motion {
+  .loading_skeleton { animation: none; }
+}
+
+
+.pagination {
+    border-top: 1px solid $color_border ;
+    @include flex(row, center, space-between, 0) ;
+    padding-top: $space_3 ;
+    .pagination_controls {
+        @include flex(row, center, auto, $space_3) ;
+    }
+    .active_controle {
+        background-color: $color_primary !important;
+        border: 1px solid $color_primary !important;
+        .text { color: $color_white !important; } 
+    }
+}
+

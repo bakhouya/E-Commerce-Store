@@ -1,0 +1,318 @@
+
+
+$z_header: 30;
+$z_dropdown: 60;
+
+
+
+.admin_header {
+    @include flex(row, center, end, 0);
+    @include border ;
+    border-inline: 0;
+    border-top: 0;
+    height: 60px ;
+    padding-inline: $space_6 ;
+    background: $base_color ;
+    position: sticky;
+    top: 0 ;
+    z-index: $z_header ;
+    // box-shadow: $shadow_sm ;
+}
+.admin_header_menu {
+    @include interactive;
+    @include focus_visible_only;
+    background: none;
+    border: none;
+    color: $color_ink;
+    cursor: pointer;
+    @include media_lg { display: none; }
+}
+
+
+
+.admin_header_actions {
+  @include flex(row, center, flex-end, $space_4);
+}
+.admin_header_notif, .admin_header_user {
+  position: relative;
+}
+.notif_badge {
+    position: absolute;
+    top: -2px;
+    inset-inline-end: -2px;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 4px;
+    @include flex_center;
+    border-radius: 999px;
+    background: $color_danger ;
+    color: $color_white;
+    font-size: 12px;
+    font-weight: $fw_bold;
+    line-height: 1;
+}
+
+
+
+
+.user_dropdown {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 10px);
+    width: 300px;
+    @include card;
+    padding: $space_3;
+    @include fade_in;
+    box-shadow: $shadow_lg ;
+    @include hover_lift(0px, $shadow_lg);
+    z-index: $z_dropdown;
+}
+.user_dropdown_head {
+    @include flex(row, center, flex-start, $space_3);
+    padding: $space_3;
+    @include radius() ;
+    background: rgba($color_primary, 0.06);
+    border: 1px solid  rgba($color_primary, 0.07);
+    margin-bottom: $space_3;
+}
+.user_dropdown_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    @include flex(column, stretch, flex-start, 2px);
+}
+.user_dropdown_item {
+    @include flex(row, center, flex-start, $space_3);
+    @include interactive;
+    @include focus_visible_only;
+
+    width: 100%;
+    padding: 10px $space_3;
+    border: none;
+    @include radius() ;
+    background: transparent;
+    @include text_small;
+    font-weight: $fw_medium;
+    text-decoration: none;
+    cursor: pointer;
+
+    @include can_hover {
+        &:hover {
+        background: rgba($color_primary, 0.08);
+        color: $color_primary;
+        }
+    }
+
+    &_danger {
+        color: $color_danger;
+
+        @include can_hover {
+        &:hover {
+            background: rgba($color_danger, 0.08);
+            color: $color_danger;
+        }
+        }
+    }
+}
+.user_dropdown_divider {
+    height: 1px;
+    background: $color_line;
+    margin: $space_3 0;
+}
+@include reduced_motion {
+    .user_dropdown,
+    .admin_header_trigger,
+    .user_dropdown_item { transition: none; animation: none; }
+}
+
+
+
+
+
+.notif_dropdown {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 10px);
+    width: 340px;
+    @include card;
+    @include fade_in;
+    box-shadow: $shadow_lg ;
+    @include hover_lift(0px, $shadow_lg);
+    z-index: $z_dropdown;
+    overflow: hidden;
+
+    @include media_below_sm {
+        position: fixed;
+        inset-inline: $space_3;
+        top: 72px;
+        width: auto;
+    }
+}
+.notif_dropdown_head {
+    @include flex(row, center, space-between, $space_2);
+    padding: $space_4;
+    border-bottom: $border_width_thin solid $color_line;
+}
+
+
+
+.notif_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 360px;
+    overflow-y: auto;
+    background-color: $bg_color ;
+}
+.notif_item {
+    @include flex(row, flex-start, flex-start, $space_3);
+    @include interactive;
+
+    padding: $space_3;
+    border-bottom: $border_width_thin solid $color_line;
+    cursor: pointer;
+
+    @include can_hover {
+        &:hover { background: rgba($color_ink, 0.03); }
+    }
+
+    &_unread {
+        background: rgba($color_primary, 0.04);
+        @include can_hover {
+            &:hover { background: rgba($color_primary, 0.07); }
+        }
+    }
+}
+.notif_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+
+  &_info    { background: $color_info; }
+  &_success { background: $color_success; }
+  &_warning { background: $color_warning; }
+  &_danger  { background: $color_danger; }
+}
+.notif_item_body {
+    @include flex(column, flex-start, flex-start, 2px);
+    flex: 1;
+    min-width: 0;
+}
+.notif_item_check {
+  @include flex_center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba($color_success, 0.12);
+  color: $color_success;
+  flex-shrink: 0;
+}
+.notif_item_remove {
+  @include flex_center;
+  @include interactive;
+  @include focus_visible_only;
+
+  width: 26px;
+  height: 26px;
+  border-radius: $radius_sm;
+  background: transparent;
+  border: none;
+  color: $color_subtle;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  @include can_hover {
+    &:hover {
+      background: rgba($color_danger, 0.08);
+      color: $color_danger;
+    }
+  }
+}
+
+
+
+.notif_empty {
+  @include flex_center;
+  flex-direction: column;
+  gap: $space_2;
+  padding: $space_6 $space_4;
+  color: $color_muted;
+
+  span { @include text_small; }
+}
+.notif_dropdown_foot {
+    @include flex(row, center, flex-end, $space_2);
+    padding: $space_3 $space_4;
+    border-top: $border_width_thin solid $color_line;
+    background: $bg_color2 ;
+}
+.notif_action {
+  @include flex(row, center, flex-start, $space_2);
+  @include interactive;
+  @include focus_visible_only;
+
+  padding: 6px 10px;
+  border-radius: $radius_sm;
+  background: transparent;
+  border: none;
+  color: $color_text;
+  @include text_caption;
+  font-weight: $fw_medium;
+  cursor: pointer;
+
+  @include can_hover {
+    &:hover { background: rgba($color_ink, 0.06); }
+  }
+
+  &_danger {
+    color: $color_danger;
+    @include can_hover {
+      &:hover { background: rgba($color_danger, 0.08); }
+    }
+  }
+}
+
+
+
+.footer_notif {
+    padding-block: 13px ;
+    border-top: 1px solid $color_border ;
+    position: relative ;
+    @include flex_center() ;
+    a {
+        background-color: transparent ;
+        width: 100% !important ;
+        text-align: center ;
+        @include radius_large() ;
+        font-size: $fs_sm ;
+    }
+}
+@include reduced_motion {
+  .notif_dropdown,
+  .notif_item,
+  .notif_action,
+  .admin_header_icon_btn,
+  .notif_item_remove { transition: none; animation: none; }
+}
+
+
+
+
+
+
+
+
+
+.admin-footer {
+
+    @include flex(row, center, space-between, $space_3);
+    padding: 0 $space_5;
+    margin-top: $space_5;
+    height: 60px ;
+    border-top: 1px solid $color_border ;
+
+
+}
+

@@ -1,0 +1,154 @@
+
+
+.app_toast {
+  @include flex(row, flex-start, flex-start, $space_3);
+  padding: $space_4;
+  @include radius() ;
+  border: $border_width_thin solid $color_line;
+  background: $color_white;
+  color: $color_text;
+  box-shadow: $shadow_lg;
+  font-family: $font_body;
+  min-width: 330px;
+  max-width: 420px;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 20px ;
+    inset-inline-start: 0 ;
+    width: 4px;
+    background: $color_muted;
+  }
+
+}
+
+.app_toast_success {
+  border-color: rgba($color_success, 0.3);
+  background: linear-gradient(135deg,rgba($color_success, 0.06) 0%,$color_white 60%);
+  &::before { background: $color_success; }
+  .app_toast_icon { color: $color_success; }
+  .app_toast_title { color: $color_success; }
+}
+.app_toast_error {
+  border-color: rgba($color_danger, 0.3);
+  background: linear-gradient( 135deg, rgba($color_danger, 0.06) 0%, $color_white 60%);
+  &::before { background: $color_danger; }
+  .app_toast_icon { color: $color_danger; }
+  .app_toast_title { color: $color_danger; }
+}
+.app_toast_warning {
+  border-color: rgba($color_warning, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba($color_warning, 0.06) 0%,
+    $color_white 60%
+  );
+
+  &::before { background: $color_warning; }
+
+  .app_toast_icon { color: $color_warning; }
+  .app_toast_title { color: $color_warning; }
+}
+.app_toast_info {
+  border-color: rgba($color_info, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba($color_info, 0.06) 0%,
+    $color_white 60%
+  );
+
+  &::before { background: $color_info; }
+
+  .app_toast_icon { color: $color_info; }
+  .app_toast_title { color: $color_info; }
+}
+.app_toast_loading {
+  &::before { background: $color_gold; }
+  .app_toast_icon { color: $color_gold; }
+}
+.app_toast_title {
+  @include text_body;
+  font-weight: $fw_semibold;
+  color: $color_text;
+  margin: 0;
+  line-height: 1.4;
+}
+.app_toast_desc {
+  @include text_caption;
+  color: $color_muted;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+
+
+.app_toast_close {
+  @include flex_center;
+  @include interactive;
+  @include focus_visible_only;
+
+  position: absolute;
+  inset-block-start: $space_1 ;
+  inset-inline-end: $space_1 ;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: $color_subtle;
+  cursor: pointer;
+
+  @include can_hover {
+    &:hover {
+      background: rgba($color_ink, 0.08);
+      color: $color_ink;
+    }
+  }
+}
+.app_toast_action {
+  @include flex_center;
+  @include interactive;
+  @include focus_visible_only;
+
+  padding: 6px 10px;
+  border-radius: $radius_sm;
+  background: $color_gold;
+  color: $color_white;
+  @include text_caption;
+  font-weight: $fw_semibold;
+  border: none;
+  cursor: pointer;
+
+  @include can_hover {
+    &:hover { background: darken($color_gold, 8%); }
+  }
+}
+.app_toast_cancel {
+  @include flex_center;
+  @include interactive;
+  padding: 6px 10px;
+  border-radius: $radius_sm;
+  background: transparent;
+  color: $color_muted;
+  @include text_caption;
+  font-weight: $fw_medium;
+  border: $border_width_thin solid $color_line;
+  cursor: pointer;
+
+  @include can_hover {
+    &:hover { background: rgba($color_ink, 0.05); }
+  }
+}
+.app_toast [data-sonner-toast]::after {
+  // sonner كيستعمل ::after للـ progress — نستغلو
+  background: $color_gold;
+  opacity: 0.6;
+}
+@include reduced_motion {
+  .app_toast,
+  .app_toast_close,
+  .app_toast_action,
+  .app_toast_cancel { transition: none; }
+}

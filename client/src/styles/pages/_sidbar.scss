@@ -1,0 +1,478 @@
+// ============================================================
+// Z-INDEX
+// ============================================================
+
+$z_sidebar: 40;
+$z_sidebar_overlay: 45;
+$z_sidebar_mobile: 46;
+$z_modal_below: 49;
+$z_modal: 50;
+
+
+
+.admin_layout {
+    @include flex(row, stretch, flex-start, 0);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: $bg_color ;
+}
+.admin_layout_body {
+    @include flex(column, stretch, flex-start, 0);
+    flex: 1;
+    min-width: 0;
+    
+}
+.admin_main {
+    flex: 1;
+    min-width: 0;
+    padding: $space_3 $space_5 ;
+    @include media_below_lg {
+        padding: $space_2 ;
+    }
+}
+
+.admin_layout {
+    @include flex(row, stretch, flex-start, 0);
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: $base_color;
+}
+// .admin_layout_body {
+//     position: relative;
+//     isolation: isolate;
+//     flex: 1;
+//     min-width: 0;
+//     min-height: 100vh;
+//     @include flex(column, stretch, flex-start, 0);
+//     flex: 1;
+//     min-width: 0 ;
+
+
+//     &::before {
+//       content: "";
+//       position: fixed;
+//       inset: 0 0 0 300px;
+//       z-index: -1;
+//       pointer-events: none;
+//       border: 1px solid $color_border ;
+//       border-radius: 50% 0 0 50% ;
+//       background:
+//         radial-gradient( circle at 85% 8%, rgba($color_primary, 0.09), transparent 28%),
+//         radial-gradient( circle at 12% 75%, rgba($color_secondary, 0.055), transparent 30%),
+//         linear-gradient( 135deg, rgba($color_primary, 0.025), transparent 45%);
+//       background-color: $bg_color ;
+//     }
+
+//     &::after {
+//       content: "";
+//       position: fixed;
+//       inset: 0 0 0 300px;
+//       z-index: -1;
+//       pointer-events: none;
+//       background-image: linear-gradient(rgba($color_primary, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba($color_primary, 0.035) 1px, transparent 1px);
+//       background-size: 42px 42px;
+//       mask-image: linear-gradient( to bottom right, black, transparent 75%);
+//       background-color: $bg_color ;
+
+//     }
+
+// }
+.admin_main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+    padding: $space_3 $space_8 ;
+    @include media_below_lg {
+        padding: $space_2 ;
+    }
+}
+
+
+
+.admin_layout_body {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    background-color: $bg_color ;
+    &::before {
+        content: "";
+        position: fixed;
+        width: 680px;
+        height: 680px;
+        top: -390px;
+        right: -190px;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: 50%;
+        background: radial-gradient( circle at 50% 50%, rgba($color_primary, 0.19) 0%, rgba($color_primary, 0.12) 25%, rgba($color_primary, 0.055) 48%, rgba($color_primary, 0.015) 65%, transparent 75%);
+        border: 1px solid rgba($color_primary, 0.12);
+        box-shadow: inset 0 0 100px rgba($color_primary, 0.035), 0 0 100px rgba($color_primary, 0.025);
+    }
+
+    &::after {
+        content: "";
+        position: fixed;
+        width: 460px;
+        height: 460px;
+        top: -285px;
+        right: -80px;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: 50%;
+        border: 1px solid rgba($color_primary, 0.10);
+        box-shadow: 0 0 0 35px rgba($color_primary, 0.018), 0 0 0 70px rgba($color_primary, 0.012);
+    }
+}
+
+
+
+
+
+
+.sidebar_resizer {
+    position: sticky;
+    top: 0;
+    width: 5px;
+    height: 100dvh;
+    flex-shrink: 0;
+    cursor: col-resize;
+    background: transparent;
+    z-index: $z_sidebar;
+
+    &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 0px;
+
+            background: $color_line ;
+            pointer-events: none;
+    }
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 10px;
+        height: 30px;
+        padding: 2px ;
+        border-radius: 0 300px 300px 0 ;
+        // corner-shape: squircle !important ;
+        background-color: $color_black ;
+        background-image: radial-gradient( circle, $base_color 1.2px, transparent 1.5px);
+        background-size: 6px 7px;
+        background-position: center;
+
+        border: 1px solid $color_black ;
+        box-shadow: 0 2px 8px rgba($color_black, 0.2);
+        pointer-events: none;
+        z-index: 1;
+        transition: border-color $dur_fast $ease_smooth, box-shadow $dur_fast $ease_smooth;
+
+    }
+    @include can_hover {
+        &:hover::before {
+        box-shadow: 0 0 14px rgba($color_primary, 0.35);
+        }
+    }
+    @include media_below_lg {
+        display: none;
+    }
+}
+.admin_sidebar {
+    --sidebar_w: 300px;
+    --sidebar_w_collapsed: 76px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+    @include flex(column, stretch, flex-start, 0);
+    @include surface_dark ;
+    z-index: $z_sidebar;
+    transition: width $dur_base $ease_smooth ;
+    // background-color: $color_black ;
+    width: var(--sidebar_w, 300px);
+    background-image: repeating-linear-gradient( -45deg, rgba($color_primary, 0.045) 0px, rgba($color_primary, 0.045) 1px, transparent 1px, transparent 12px);
+
+    &.is_collapsed {
+        width: var(--sidebar_w_collapsed, 76px);
+    }
+    @include media_below_lg {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--sidebar_w);
+        max-width: 85vw;
+        transform: translateX(-100%);
+        visibility: hidden;
+        z-index: $z_sidebar_mobile;
+        transition: transform $dur_base $ease_smooth, visibility $dur_base;
+
+        &.is_collapsed {
+            width: var(--sidebar_w);
+        }
+        &.is_mobile_open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+    }
+    &:hover {
+        .sedebar_nav {
+            &::-webkit-scrollbar-thumb{opacity: 1 ;}
+        }
+    }
+}
+.sidebar_overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba($color_ink, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: $z_sidebar_overlay;
+
+  @include media_lg {
+    display: none;
+  }
+}
+.sidebar_brand {
+    @include flex(row, center, flex-start, $space_3);
+
+    padding: $space_4;
+    flex-shrink: 0;
+    min-height: 76px;
+    border-bottom: $border_width_thin solid rgba($color_ivory, 0.08);
+
+    .sidebar_brand_logo {
+        @include flex_center;
+        height: 36px;
+        flex-shrink: 0;
+        overflow: hidden;
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .favicon {
+            width: 40px ;
+            height: 40px ;
+            @include radius_large() ;
+            object-fit: cover ;
+        }
+    }
+    .sidebar_close_mobile {
+        @include flex_center;
+        @include interactive;
+        @include focus_visible_only;
+
+        width: 34px;
+        height: 34px;
+
+        margin-inline-start: auto;
+
+        background: transparent;
+        border: none;
+        border-radius: $radius_md;
+
+        color: $color_ivory;
+        cursor: pointer;
+
+        @include media_lg {
+        display: none;
+        }
+    }
+
+}
+.sidebar_nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: $space_4 $space_3;
+
+  @include flex(column, stretch, flex-start, $space_5);
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  // Chrome, Edge, Safari
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 100px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 100px;
+  }
+
+  @include can_hover {
+    .admin_sidebar:hover & {
+      scrollbar-color: rgba($color_primary, 0.45) transparent;
+
+      &::-webkit-scrollbar-thumb {
+        background: linear-gradient(
+          180deg,
+          rgba($color_primary, 0.25),
+          rgba($color_primary, 0.65),
+          rgba($color_primary, 0.25)
+        );
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: $color_primary;
+      }
+    }
+  }
+}
+.sidebar_section {
+  min-width: 0;
+}
+.sidebar_section_title {
+    @include text_caption;
+    display: block;
+    padding: 0 $space_3 $space_2;
+    letter-spacing: $ls_widest;
+    text-transform: uppercase;
+
+}
+.sidebar_list {
+    @include flex(column,stretch,flex-start,2px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.sidebar_link {
+    @include flex(row, center, flex-start, $space_3);
+    @include interactive;
+    @include focus_visible_only;
+    @include text_small;
+
+    position: relative;
+
+    min-height: 42px;
+    padding: 10px $space_3;
+    @include radius() ;
+    color: rgba($color_ivory, 0.78);
+    font-weight: $fw_medium;
+    text-decoration: none;
+
+    transition: background $dur_fast $ease_smooth, color $dur_fast $ease_smooth;
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    .sidebar_link_label {
+        @include truncate_single;
+    }
+
+    @include can_hover {
+        &:hover {
+            background: rgba($color_ivory, 0.06);
+            color: $color_ivory;
+        }
+    }
+
+    &.sidebar_link_active {
+            background: rgba($color_primary, 0.14);
+            color: $color_primary;
+
+            &::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 0;
+            top: 50%;
+            width: 3px;
+            height: 60%;
+            transform: translateY(-50%);
+            background: $color_primary;
+            border-radius: 0 3px 3px 0;
+            }
+    }
+
+}
+
+
+
+@include media_lg {
+  .admin_sidebar.is_collapsed {
+    .sidebar_brand {
+      justify-content: center;
+      padding-inline: $space_2;
+    }
+
+    .sidebar_brand_text,
+    .sidebar_section_title,
+    .sidebar_link_label {
+      display: none;
+    }
+
+    .sidebar_nav {
+      padding-inline: $space_2;
+    }
+
+    .sidebar_link {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    .sidebar_toggle {
+      justify-content: center;
+      padding-inline: 0;
+
+      span {
+        display: none;
+      }
+    }
+  }
+}
+.sidebar_toggle {
+    @include flex(row, center, flex-start, $space_3);
+    @include interactive;
+    @include focus_visible_only;
+    @include text_small;
+
+    flex-shrink: 0;
+    margin: $space_3;
+    padding: 10px $space_3;
+    background: rgba($color_ivory, 0.05);
+    border: none;
+    @include radius();
+    font-weight: $fw_medium;
+
+    cursor: pointer;
+
+    @include can_hover {
+        &:hover {
+        background: rgba($color_ivory, 0.1);
+        color: $color_ivory;
+        }
+    }
+
+    @include media_below_lg {
+        display: none;
+    }
+}
+
+
+
+
+
+
+@include reduced_motion {
+  .admin_sidebar, .sidebar_link, .sidebar_toggle {
+    transition: none;
+  }
+}

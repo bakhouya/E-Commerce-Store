@@ -1,0 +1,209 @@
+
+
+.public_header {
+
+    position: sticky ;
+    top: 0 ;
+    inset-inline: 0 ;
+    z-index: 1000 !important ;
+    border-bottom: 1px solid $color_border ;
+    background-color: $base_color ;
+    box-shadow: $shadow_lg ;
+    .nav_link, logo_text {
+        color: $color_text !important ;
+    }
+
+    .header_container {
+        min-height: 60px ;
+        @include flex(row, center, space-between, 10px) ;
+        transition: all 0.5s ease-in-out ;
+    }
+
+    .header_logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+        img {
+            height: 40px ;
+        }
+    
+
+    }
+
+    .nav_link {
+        color: $color_white ;
+        padding: 6px 10px ;
+        @include radius_large() ;
+        @include flex(row, center, center, 0) ;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            background: $color_hover ;
+            color: $color_primary ;
+        }
+
+    }
+
+}
+.scrolled {
+    background-color: $base_color ;
+    box-shadow: $shadow_lg ;
+    .nav_link, logo_text {
+        color: $color_text !important ;
+    }
+}
+.nav_link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    @include radius_large() ;
+
+    .nav_link_label {
+        position: relative;
+        z-index: 2;
+        transition: color 0.25s ease;
+        font-weight: 500 ;
+    }
+
+    .nav_link_indicator {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: $color_hover ;
+        @include radius_large() ;
+    }
+
+    &.nav_link_active {
+        .nav_link_label {color: $color_primary ;}
+    }
+}
+.theme_toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $color_border ;
+
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    &:hover {transform: rotate(12deg);}
+
+    &:active {
+        transform: scale(0.92);
+    }
+
+    .theme_toggle_icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+    }
+}
+
+
+
+
+
+
+.bottom_navigation {
+    position: fixed;
+    z-index: 999;
+    bottom: $space_3 ;
+    inset-inline: $space_3 ;
+    padding: 4px ;
+    background: $base_color ;
+    border: 1px solid $color_border ;
+    @include radius_large() ;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+    display: none ;
+    
+    &_inner {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 1px;
+    }
+
+    &_item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        min-width: 0;
+        min-height: 60px;
+        padding: 8px 2px;
+
+        background: transparent;
+        border: 0;
+        @include radius_large() ;
+        cursor: pointer;
+
+        transition: color 0.25s ease, background 0.25s ease;
+
+        &:hover {
+        background: $color_hover ;
+        }
+
+        &.active {
+        color: $color_primary;
+        background: $color_hover ;
+
+        .bottom_navigation_icon {
+            transform: translateY(-2px);
+        }
+
+        .bottom_navigation_label {
+            color: $color_primary;
+        }
+        }
+    }
+    &_icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        transition: transform 0.25s ease;
+    }
+    &_indicator {
+        position: absolute;
+        top: -11px;
+        left: 0%;
+        transform: translateX(-50%);
+
+        width: 100% ;
+        height: 3px;
+
+        border-radius: 10px;
+        background: $color_primary;
+        box-shadow: 0 0 12px rgba(255, 124, 1, 0.5);
+    }
+    &_label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.2;
+
+        transition: color 0.25s ease;
+    }
+}
+
+
+
+
+
+
